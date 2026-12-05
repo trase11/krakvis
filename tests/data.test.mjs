@@ -25,3 +25,9 @@ test('place data is valid', () => {
   }
   for (const c of CATS.filter(c => c !== 'shop')) assert.ok(places.some(p => p.category === c), `no ${c}`);
 });
+
+test('OSM sights are valid', () => {
+  const pois = JSON.parse(readFileSync(new URL('../data/poi.json', import.meta.url), 'utf8'));
+  assert.ok(pois.length > 100);
+  for (const p of pois) assert.ok(p.name && p.kind && p.lat > 49.9 && p.lat < 50.2 && p.lng > 19.7 && p.lng < 20.2, JSON.stringify(p));
+});

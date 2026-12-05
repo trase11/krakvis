@@ -25,6 +25,18 @@ const openNow = document.getElementById('openNow');
 const card = document.getElementById('card');
 let current = null;
 
+// Every other sight in Kraków (from OpenStreetMap), small and below our own markers.
+// Ones with a Wikipedia article show from zoom 15, the rest (mostly plaques) from zoom 17.
+map.createPane('poi').style.zIndex = 350;
+const poiRenderer = L.canvas({ pane: 'poi' });
+const poiWiki = L.layerGroup(), poiRest = L.layerGroup();
+for (const p of await (await fetch('data/poi.json')).json()) {
+  const wiki = p.wikidata || p.wikipedia;
+  L.circleMarker([p.lat, p.lng], { renderer: poiRenderer, radius: wiki ? 7 : 5, weight: 2, color: '#fff',
+    fillColor: wiki ? '#8a6d3b' : '#a89a85', fillOpacity: 0.9 })
+    .bindTooltip(p.name).on('click', () => showPoi(p)).addTo(wiki ? poiWiki : poiRest);
+}
+
 const markers = places.map(p => L.circleMarker([p.lat, p.lng], {
   radius: 11, weight: 3, color: '#fff', fillColor: CATS[p.category].color, fillOpacity: 1,
 }).bindTooltip(p.name_el).on('click', () => show(p)));
@@ -72,8 +84,52 @@ function show(p) {
   card.scrollTop = 0;
 }
 
+// Wikipedia text for an OSM sight: Greek if it exists, else English, else Polish.
+async function wiki(p) {
+  let lang, title;
+  if (p.wikidata) {
+    const r = await (await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${p.wikidata}&props=sitelinks&sitefilter=elwiki|enwiki|plwiki&format=json&origin=*`)).json();
+    const links = r.entities?.[p.wikidata]?.sitelinks ?? {};
+    const k = ['elwiki', 'enwiki', 'plwiki'].find(k => links[k]);
+    if (k) [lang, title] = [k.slice(0, 2), links[k].title];
+  }
+  if (!title && p.wikipedia?.includes(':')) [lang, title] = [p.wikipedia.slice(0, p.wikipedia.indexOf(':')), p.wikipedia.slice(p.wikipedia.indexOf(':') + 1)];
+  if (!title) return null;
+  const s = await (await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`)).json();
+  return { lang, text: s.extract, img: s.thumbnail?.source, url: s.content_urls?.mobile?.page };
+}
+
+let poiToken = 0;
+async function showPoi(p) {
+  current = null;
+  const token = ++poiToken;
+  const dir = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=transit`;
+  const body = document.getElementById('cardBody');
+  const head = `<h2>${esc(p.name)}</h2><p class="pl">${esc(p.kind)}</p>
+    <a class="go" href="${dir}" target="_blank" rel="noopener">🚋 Πώς πάω; (Google Maps)</a>`;
+  body.innerHTML = head + (p.wikidata || p.wikipedia ? '<p>Φορτώνει η περιγραφή…</p>' : '<p>Δεν υπάρχει περιγραφή γι’ αυτό το σημείο.</p>');
+  card.hidden = false;
+  card.scrollTop = 0;
+  if (!p.wikidata && !p.wikipedia) return;
+  const w = await wiki(p).catch(() => null);
+  if (token !== poiToken) return; // user tapped something else meanwhile
+  if (!w?.text) { body.innerHTML = head + '<p>Δεν βρέθηκε περιγραφή.</p>'; return; }
+  const tr = `https://translate.google.com/translate?sl=${w.lang}&tl=el&u=${encodeURIComponent(w.url)}`;
+  body.innerHTML = head + `
+    ${w.img ? `<img src="${esc(w.img)}" alt="" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-top:12px">` : ''}
+    <h3>Τι είναι</h3><p>${esc(w.text)}</p>
+    <p class="src">Από Wikipedia (${w.lang}) · <a href="${esc(w.url)}" target="_blank" rel="noopener">Όλο το άρθρο</a>${w.lang !== 'el' ? ` · <a href="${tr}" target="_blank" rel="noopener">Μετάφραση στα ελληνικά</a>` : ''}</p>`;
+}
+
+function togglePoi() {
+  const z = openNow.checked ? 0 : map.getZoom();
+  z >= 15 ? poiWiki.addTo(map) : poiWiki.remove();
+  z >= 17 ? poiRest.addTo(map) : poiRest.remove();
+}
+
 function render() {
   const now = new Date();
+  togglePoi();
   places.forEach((p, i) => {
     const state = openStatus(p, now).state;
     const visible = shown.has(p.category) && (!openNow.checked || state === 'open' || state === 'always');
@@ -108,5 +164,6 @@ map.on('locationfound', e => {
 map.on('locationerror', () => alert('Δεν βρέθηκε η θέση σου. Έλεγξε ότι έχεις δώσει άδεια τοποθεσίας.'));
 document.getElementById('locate').onclick = () => map.locate({ setView: true, maxZoom: 16 });
 
+map.on('zoomend', togglePoi);
 render();
 setInterval(render, 60_000);
