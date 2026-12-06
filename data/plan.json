@@ -1,0 +1,43 @@
+{
+  "2026-12-14": [
+    { "time": "08:30", "title": "Κατέβασμα μέσω Rynek, Grodzka, Bernatka", "note": "Ή τραμ στις 9:00 για Plac Bohaterów Getta", "where": "Kładka Ojca Bernatka, Kraków" },
+    { "time": "09:30", "title": "Εργοστάσιο Σίντλερ – ΔΩΡΕΑΝ", "note": "Ουρά στο ταμείο, ανοίγει 10:00", "place": "schindler" },
+    { "time": "12:00", "title": "Πλατεία Ηρώων Γκέτο", "place": "ghetto-heroes-square" },
+    { "time": "12:30", "title": "Παλιά Συναγωγή – ΔΩΡΕΑΝ", "note": "Μέχρι 14:00", "where": "Stara Synagoga, Szeroka 24, Kraków" },
+    { "time": "13:15", "title": "Szeroka & Remuh", "where": "Synagoga Remuh, Kraków" },
+    { "time": "13:45", "title": "Plac Nowy – μεσημεριανό", "note": "Ζαπιεκάνκα", "where": "Plac Nowy, Kraków" },
+    { "time": "14:30", "title": "Καφέ & χαλαρή βόλτα στο Kazimierz", "place": "kazimierz" },
+    { "time": "15:40", "title": "Σταθμός Kraków Zabłocie", "note": "~20′ με τα πόδια από Plac Nowy", "where": "Kraków Zabłocie stacja" },
+    { "time": "16:00", "title": "Τρένο SKA1 για Wieliczka", "note": "Χωρίς να ανέβετε στο Główny", "where": "Wieliczka Rynek-Kopalnia" },
+    { "time": "17:00", "title": "Αλατωρυχείο Wieliczka", "note": "Φοιτητικό, 2-3 ώρες", "place": "wieliczka" },
+    { "time": "21:00", "title": "Δείπνο: Ed Red (κρεατικά)", "note": "Τρένο πίσω ως Zabłocie, μετά περπάτημα ή Bolt", "where": "Ed Red, Kraków" }
+  ],
+  "2026-12-15": [
+    { "time": "07:40", "title": "Λεωφορείο από MDA", "note": "Αποβάθρα D9, δίπλα στο Główny", "where": "Dworzec MDA, Kraków" },
+    { "time": "10:15", "title": "Άουσβιτς I & Birkenau", "note": "Γερμανική ξενάγηση, τέλος ~14:00", "place": "auschwitz" },
+    { "time": "16:00", "title": "Επιστροφή & ξεκούραση" },
+    { "time": "20:00", "title": "Δείπνο: Polakowski", "note": "Βράδυ", "where": "Polakowski, Kraków" }
+  ],
+  "2026-12-16": [
+    { "time": "09:00", "title": "Wawel – εισιτήριο Enthusiasts", "note": "Παραλαβή στο The Lost Wawel, ~5 ώρες", "place": "wawel-castle" },
+    { "time": "14:00", "title": "Καθεδρικός Wawel", "note": "Ξεχωριστό εισιτήριο", "place": "wawel-cathedral" },
+    { "time": "15:00", "title": "Φαγητό στην Grodzka", "where": "Grodzka, Kraków" },
+    { "time": "15:45", "title": "Μουσείο Czartoryski (1 PLN)", "note": "Τελευταία είσοδος 17:00", "place": "czartoryski" },
+    { "time": "17:10", "title": "Mariacki από μέσα", "note": "5′ από το Czartoryski", "place": "st-marys" },
+    { "time": "19:30", "title": "Δείπνο: Pod Baranem", "where": "Pod Baranem, Kraków" }
+  ],
+  "2026-12-17": [
+    { "time": "07:00", "title": "Λεωφορείο για Ζακοπάνε", "note": "Από MDA, ~2 ώρες", "where": "Dworzec MDA, Kraków" },
+    { "time": "09:30", "title": "Οδός Krupówki", "note": "Βόλτα, όχι φαγητό εδώ", "where": "Krupówki, Zakopane" },
+    { "time": "10:30", "title": "Τελεφερίκ Gubałówka", "note": "Θέα στα Τάτρα", "where": "Kolej na Gubałówkę, Zakopane" },
+    { "time": "12:30", "title": "Φαγητό σε ξύλινη καρτσέμα", "note": "Στα στενά, μακριά από την Krupówki" },
+    { "time": "13:30", "title": "Μουσείο Τάτρα & ξύλινες βίλες", "where": "Muzeum Tatrzańskie, Zakopane" },
+    { "time": "16:00", "title": "Λεωφορείο επιστροφής", "note": "Άφιξη ~18:30", "where": "Dworzec autobusowy, Zakopane" },
+    { "time": "20:30", "title": "Δείπνο: Pimiento Argentino Grill", "where": "Pimiento Argentino Grill, Kraków" }
+  ],
+  "2026-12-18": [
+    { "time": "08:00", "title": "Αγορά Stary Kleparz", "note": "Γρήγορα ψώνια για το σπίτι", "where": "Stary Kleparz, Kraków" },
+    { "time": "10:00", "title": "Τρένο για αεροδρόμιο", "note": "Από Główny", "where": "Kraków Główny" },
+    { "time": "12:35", "title": "Πτήση", "where": "Kraków Airport" }
+  ]
+}

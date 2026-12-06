@@ -1,4 +1,5 @@
 import { openStatus, freeDatesInTrip, intervalsFor, warsawParts, weekdayOf, WEEKDAY_EL, TRIP } from './hours.js';
+import { initPlanner } from './planner.js';
 
 const CATS = {
   sight: { label: 'Αξιοθέατα', color: '#7a1f2b' },
@@ -163,6 +164,8 @@ map.on('locationfound', e => {
 });
 map.on('locationerror', () => alert('Δεν βρέθηκε η θέση σου. Έλεγξε ότι έχεις δώσει άδεια τοποθεσίας.'));
 document.getElementById('locate').onclick = () => map.locate({ setView: true, maxZoom: 16 });
+
+initPlanner(places, p => { map.setView([p.lat, p.lng], 16); show(p); });
 
 map.on('zoomend', togglePoi);
 render();

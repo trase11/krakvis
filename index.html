@@ -11,6 +11,7 @@
 </head>
 <body>
   <header id="bar">
+    <button class="chip plan-btn" id="planBtn">📅 Πρόγραμμα</button>
     <label class="chip toggle"><input type="checkbox" id="openNow"> Ανοιχτά τώρα</label>
     <div id="chips" role="group" aria-label="Κατηγορίες"></div>
   </header>
@@ -20,6 +21,28 @@
     <button id="close" aria-label="Κλείσιμο">✕</button>
     <div id="cardBody"></div>
   </section>
+  <section id="plan" hidden>
+    <div class="plan-head">
+      <select id="day" aria-label="Μέρα"></select>
+      <button id="planClose" aria-label="Κλείσιμο">✕</button>
+    </div>
+    <ol id="items"></ol>
+    <button id="add" class="go">+ Προσθήκη</button>
+    <button id="reset" class="linkish">Επαναφορά αρχικού προγράμματος</button>
+  </section>
+  <dialog id="edit">
+    <form id="editForm" method="dialog">
+      <label>Ώρα <input name="time" type="time" required></label>
+      <label>Τι <input name="title" required></label>
+      <label>Σημείωση <input name="note"></label>
+      <label>Πού (για το «Πώς πάω;») <input name="where" placeholder="π.χ. Plac Nowy, Kraków"></label>
+      <div class="row">
+        <button value="save" class="go">Αποθήκευση</button>
+        <button value="delete" name="delete" class="danger">Διαγραφή</button>
+        <button value="cancel" formnovalidate>Άκυρο</button>
+      </div>
+    </form>
+  </dialog>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script type="module" src="js/app.js"></script>
